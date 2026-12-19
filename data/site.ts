@@ -3,7 +3,7 @@ export const site = {
   concept: '地域の愛車の、かかりつけ磨きサロン。',
   baseUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://example.com',
   instagramUrl: 'https://www.instagram.com/the_revenant2022/',
-  lineUrl: process.env.NEXT_PUBLIC_LINE_URL || '#line-url-placeholder',
+  lineUrl: process.env.NEXT_PUBLIC_LINE_URL || 'https://lin.ee/7xiHlWq',
   ogImage: '/images/og.svg',
   gscVerification: process.env.NEXT_PUBLIC_GSC_VERIFICATION || '',
   gaId: process.env.NEXT_PUBLIC_GA_ID || '',
