@@ -77,7 +77,7 @@ const orgLd = {
   image: `${site.baseUrl}/opengraph-image`,
   description: site.concept,
   slogan: site.concept,
-  sameAs: [site.instagramUrl],
+  sameAs: [site.instagramUrl, site.lineUrl],
   areaServed: stores.map((s) => ({ '@type': 'City', name: s.area })),
   contactPoint: [
     {
