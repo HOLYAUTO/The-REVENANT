@@ -823,8 +823,8 @@ body:has(.home-main) { display: flex; flex-direction: column; min-height: 100svh
 
 @media (max-width: 767px) {
   .section { padding: 52px 0; }
-  body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
-  body:has(.home-main) { padding-bottom: 0; }
+  body { padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
+  body:has(.home-main) { padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
   .site-header { border-bottom-width: 6px !important; }
   .consultation-card::after { display: none; }
   .journey-topbar p:last-child { display: none; }
@@ -847,39 +847,81 @@ body:has(.home-main) { display: flex; flex-direction: column; min-height: 100svh
   .inside-grid { grid-template-columns: 1fr; }
 }
 
-/* ===== モバイルの丸ボタン→4CTAスピードダイヤル（JS不要のdetails） ===== */
-.cta-dial {
-  position: fixed; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); z-index: 50;
-  border: 0 !important; background: transparent !important; box-shadow: none !important;
-  border-radius: 0 !important; padding: 0 !important;
-}
-.cta-dial > summary {
-  list-style: none; cursor: pointer; margin-left: auto;
-  display: grid; place-items: center; width: 56px; height: 56px; border-radius: 999px;
-  background: var(--rev-red); color: #fff !important;
-  border: 3px solid var(--rev-ink); box-shadow: 4px 4px 0 var(--rev-ink);
-  transition: transform .16s ease, box-shadow .16s ease;
-}
-.cta-dial > summary::-webkit-details-marker { display: none; }
-.cta-dial > summary:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--rev-ink); }
-.cta-dial-plus { font-size: 1.9rem; font-weight: 1000; line-height: 1; transition: transform .2s ease; }
-.cta-dial[open] > summary .cta-dial-plus { transform: rotate(45deg); } /* ＋ → × */
+/* ===== 相談CTA：LINE＝主、電話＝店舗別 ===== */
+:root { --line-green: #06c755; }
+.cta-ico { width: 20px; height: 20px; flex: 0 0 auto; }
+.btn .cta-ico { margin-right: .45rem; }
+.btn-line { background: var(--line-green) !important; color: var(--rev-white) !important; font-size: 1.05rem; padding: 1rem 1.5rem; }
+.btn-line:hover, .header-cta:hover { filter: brightness(1.05); }
 
-.cta-dial-items {
-  position: absolute; right: 2px; bottom: 66px;
-  display: flex; flex-direction: column; align-items: flex-end; gap: .55rem;
+.contact-actions { display: flex; flex-direction: column; align-items: flex-start; gap: .8rem; }
+.contact-actions-tel { display: flex; flex-wrap: wrap; gap: .7rem; }
+.contact-actions-note { font-size: .82rem; font-weight: 800; color: rgba(16, 16, 16, .72); }
+.contact-actions.is-compact { flex-direction: row; flex-wrap: wrap; align-items: center; }
+@media (max-width: 767px) {
+  .btn-line { font-size: .95rem; padding: .95rem 1rem; }
+  .contact-actions .btn-line { width: 100%; }
+  .contact-actions.is-compact .contact-actions-tel, .contact-actions.is-compact .contact-actions-tel .btn { width: 100%; }
 }
-.cta-dial-item {
-  display: inline-flex; align-items: center; gap: .5rem; white-space: nowrap; text-decoration: none;
-  background: var(--rev-yellow); color: var(--rev-ink) !important;
-  border: 3px solid var(--rev-ink); border-radius: 999px; box-shadow: 3px 3px 0 var(--rev-ink);
-  padding: .5rem .95rem; font-weight: 1000; font-size: .82rem;
-  animation: ctaDialIn .22s ease both;
+
+/* 相談の流れ（3ステップ） */
+.consult-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; max-width: 640px; list-style: none; padding: 0; }
+.consult-steps li {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: .35rem; text-align: center;
+  border: 3px solid var(--rev-ink); border-radius: 18px; background: var(--rev-white); padding: .75rem .4rem;
+  font-size: .8rem; font-weight: 900; line-height: 1.45; box-shadow: 3px 3px 0 var(--rev-ink);
 }
-.cta-dial-item:nth-child(2){ animation-delay:.04s; }
-.cta-dial-item:nth-child(3){ animation-delay:.08s; }
-.cta-dial-item:nth-child(4){ animation-delay:.12s; }
-.cta-dial-item .cta-ico { width: 18px; height: 18px; flex: 0 0 auto; }
-.cta-dial-item:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--rev-ink); }
-@keyframes ctaDialIn { from { opacity: 0; transform: translateY(8px); } }
-@media (prefers-reduced-motion: reduce){ .cta-dial-item { animation: none; } }
+.consult-steps b {
+  display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 999px;
+  background: var(--rev-red); color: var(--rev-white); border: 2px solid var(--rev-ink); font-size: .9rem;
+}
+@media (max-width: 767px) {
+  .consult-steps { grid-template-columns: 1fr; gap: .45rem; }
+  .consult-steps li { flex-direction: row; text-align: left; padding: .55rem .8rem; font-size: .86rem; }
+  .consult-steps br { display: none; }
+}
+
+/* ヘッダーの「LINEで相談」（PCのみ。スマホは下部バーが担当） */
+.site-header .header-actions { position: absolute; right: 0; top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: .8rem; }
+.site-header .header-actions .menu-drawer { position: relative; right: auto; top: auto; transform: none; }
+.header-cta {
+  display: none; align-items: center; gap: .4rem; white-space: nowrap;
+  background: var(--line-green); color: var(--rev-white) !important;
+  border: 3px solid var(--rev-ink); border-radius: 999px; box-shadow: 4px 4px 0 var(--rev-ink);
+  padding: .55rem 1rem; font-weight: 1000; font-size: .9rem;
+}
+@media (min-width: 768px) { .header-cta { display: inline-flex; } }
+
+/* スマホ下部の常設相談バー */
+.cta-bar { display: none; }
+@media (max-width: 767px) {
+  .cta-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    display: flex; gap: .55rem; align-items: stretch;
+    padding: .55rem .75rem calc(.55rem + env(safe-area-inset-bottom, 0px));
+    background: var(--rev-cream); border-top: 3px solid var(--rev-ink);
+  }
+  .cta-bar-line, .cta-bar-tel {
+    display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+    border: 3px solid var(--rev-ink); border-radius: 999px; box-shadow: 3px 3px 0 var(--rev-ink);
+    min-height: 50px; font-weight: 1000; text-decoration: none; cursor: pointer;
+  }
+  .cta-bar-line { flex: 1; background: var(--line-green); color: var(--rev-white) !important; font-size: 1rem; }
+  .cta-bar-line span { display: flex; flex-direction: column; line-height: 1.15; }
+  .cta-bar-line small { font-size: .66rem; font-weight: 900; opacity: .92; }
+  .cta-bar-tel { padding: 0 1.05rem; background: var(--rev-yellow); color: var(--rev-ink) !important; font-size: .9rem; list-style: none; }
+  .cta-bar-tel::-webkit-details-marker { display: none; }
+  .cta-bar-line:active, .cta-bar-tel:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--rev-ink); }
+  .cta-bar-tel-menu { position: relative; display: flex; border: 0 !important; background: transparent !important; box-shadow: none !important; border-radius: 0 !important; padding: 0 !important; }
+  .cta-bar-tel-list {
+    position: absolute; right: 0; bottom: calc(100% + .7rem); display: grid; gap: .5rem; width: min(78vw, 280px);
+    padding: .6rem; background: var(--rev-white); border: 3px solid var(--rev-ink); border-radius: 18px; box-shadow: 4px 4px 0 var(--rev-ink);
+  }
+  .cta-bar-tel-list a {
+    display: grid; grid-template-columns: auto 1fr; column-gap: .6rem; align-items: baseline;
+    padding: .6rem .75rem; border: 2px solid var(--rev-ink); border-radius: 12px; background: var(--rev-yellow); color: var(--rev-ink) !important;
+  }
+  .cta-bar-tel-list b { font-weight: 1000; }
+  .cta-bar-tel-list span { font-weight: 900; justify-self: end; }
+  .cta-bar-tel-list small { grid-column: 1 / -1; font-size: .72rem; font-weight: 800; opacity: .75; }
+}
