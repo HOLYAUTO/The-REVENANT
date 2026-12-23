@@ -31,7 +31,7 @@ export default function Page() {
     [
       'お問い合わせ',
       <Link key="contact" className="company-link" href="/contact">
-        お問い合わせフォームへ →
+        LINE・電話でのご相談はこちら →
       </Link>,
     ],
   ];

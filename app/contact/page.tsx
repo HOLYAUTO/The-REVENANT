@@ -1,1 +1,59 @@
-import { Breadcrumbs } from '@/components/ui';import { stores } from '@/data/site';import { ContactActions } from '@/components/ContactCTA';export const metadata={title:'写真相談・お問い合わせ',description:'希望店舗、車種、気になる部分、写真を送ってTHE REVENANTへ相談できます。',alternates:{canonical:'/contact'}};export default function Contact(){return <main><Breadcrumbs items={[{name:'お問い合わせ',path:'/contact'}]}/><section className="section"><div className="container grid gap-10 md:grid-cols-[.8fr_1.2fr]"><div><p className="eyebrow">Contact</p><h1 className="mt-3 text-4xl font-black">写真相談・お問い合わせ</h1><p className="lead mt-5">公式LINEなら、気になる所の写真を送るだけで気軽にご相談いただけます。お急ぎの方はお電話でもどうぞ。</p><div className="mt-6"><ContactActions compact/></div><p className="mt-4 text-sm font-bold">電話受付 {stores.map(s=>`${s.name} ${s.hours}`).join('／')}（{stores[0].closed}）</p></div><form className="card grid gap-4 p-6" action="/contact?status=placeholder"><label>希望店舗<select className="mt-1 w-full rounded-xl bg-black p-3" name="store">{stores.map(s=><option key={s.id}>{s.name}</option>)}</select></label><label>氏名<input className="mt-1 w-full rounded-xl bg-black p-3" name="name" autoComplete="name"/></label><label>連絡方法<select className="mt-1 w-full rounded-xl bg-black p-3" name="contact"><option>LINE</option><option>電話</option><option>メール</option><option>Instagram</option></select></label><label>車種<input className="mt-1 w-full rounded-xl bg-black p-3" name="car"/></label><label>新車／経年車<select className="mt-1 w-full rounded-xl bg-black p-3" name="age"><option>未選択</option><option>新車</option><option>経年車</option></select></label><label>気になる部分<input className="mt-1 w-full rounded-xl bg-black p-3" name="concern"/></label><label>希望メニュー<input className="mt-1 w-full rounded-xl bg-black p-3" name="menu"/></label><label>写真添付<input className="mt-1 w-full rounded-xl bg-black p-3" type="file" name="photo" multiple/></label><label>自由記入欄<textarea className="mt-1 min-h-32 w-full rounded-xl bg-black p-3" name="message"/></label><button className="btn btn-primary" type="submit">入力内容を確認する</button></form></div></section></main>}
+import { Breadcrumbs } from '@/components/ui';
+import { stores } from '@/data/site';
+import { ContactActions, PhoneIcon } from '@/components/ContactCTA';
+import { telHref } from '@/lib/tel';
+
+export const metadata = {
+  title: '写真相談・お問い合わせ',
+  description: '公式LINEで愛車の写真を送るだけで、THE REVENANT（日立店・鉾田店）へ相談できます。お電話でも受け付けています。',
+  alternates: { canonical: '/contact' },
+};
+
+// LINEで送ってもらうと案内しやすい内容（旧フォームの項目）
+const checklist = [
+  'ご希望の店舗（日立店／鉾田店）',
+  '車種・年式（新車か経年車か）',
+  '気になる部分の写真（全体と近くの2枚あると分かりやすいです）',
+  '気になっていること（傷・くすみ・水シミなど）',
+  'ご希望のメニュー（決まっていなくても大丈夫です）',
+];
+
+export default function Contact() {
+  return (
+    <main>
+      <Breadcrumbs items={[{ name: 'お問い合わせ', path: '/contact' }]} />
+      <section className="section">
+        <div className="container">
+        <div className="grid gap-10 md:grid-cols-[1fr_1fr]">
+          <div>
+            <p className="eyebrow">Contact</p>
+            <h1 className="mt-3 text-4xl font-black">写真相談・お問い合わせ</h1>
+            <p className="lead mt-5">公式LINEなら、気になる所の写真を送るだけで気軽にご相談いただけます。お急ぎの方はお電話でもどうぞ。</p>
+            <div className="mt-6"><ContactActions compact /></div>
+            <div className="card mt-8 p-6">
+              <h2 className="text-xl font-black">LINEで送っていただきたい内容</h2>
+              <ul className="contact-checklist mt-4">
+                {checklist.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+              <p className="mt-4 text-sm font-bold">分かる範囲で大丈夫です。写真だけ送っていただいても構いません。</p>
+            </div>
+          </div>
+          <div className="grid content-start gap-5">
+            {stores.map((s) => (
+              <div className="card p-6" key={s.id}>
+                <h2 className="text-2xl font-black">{s.name}</h2>
+                <dl className="contact-store mt-4">
+                  <dt>住所</dt><dd>{s.address}</dd>
+                  <dt>営業時間</dt><dd>{s.hours}</dd>
+                  <dt>定休日</dt><dd>{s.closed}</dd>
+                </dl>
+                <a className="btn btn-sub mt-5" href={telHref(s.phone)}><PhoneIcon />{s.phone}</a>
+              </div>
+            ))}
+          </div>
+        </div>
+        </div>
+      </section>
+    </main>
+  );
+}
