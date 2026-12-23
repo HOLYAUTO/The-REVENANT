@@ -89,3 +89,22 @@ body:has(.admin-shell) { background: #eef1f5; }
 
 .admin-login { max-width: 380px; margin: 12vh auto 0; background: #fff; border: 1px solid #e2e7ee; border-radius: 14px; padding: 1.6rem; box-shadow: 0 6px 24px rgba(16,24,40,.08); }
 .admin-login h1 { font-size: 1.3rem; }
+
+/* ブログ：本文は書きやすい広さに。AI文章サポートは閉じた状態が既定。 */
+.admin-field textarea[name="body"] { min-height: 280px; }
+.ai-assist { margin-top: .9rem; border: 1px solid #cfe0f7; background: #f5f9ff; border-radius: 10px; padding: .75rem .9rem; }
+.ai-assist summary { cursor: pointer; font-weight: 700; color: #0b63d6; }
+.ai-assist > p { margin: .6rem 0 0; font-size: 13px; }
+.ai-assist textarea.ai-memo { min-height: 58px; }
+.ai-assist label input, .ai-assist label textarea { margin-top: .25rem; font-weight: 400; }
+.ai-actions { flex-wrap: wrap; }
+.admin-btn:disabled { opacity: .5; cursor: default; }
+.ai-note { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.ai-warn { background: #fff6dc; color: #7a5300; padding-left: 1.9rem; list-style: disc; }
+.ai-result h3 { font-size: 13px; font-weight: 800; margin: 1rem 0 .35rem; }
+.ai-result ul { list-style: disc; padding-left: 1.3rem; }
+.ai-result ol { list-style: decimal; padding-left: 1.3rem; }
+.ai-suggestion { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; background: #fff; border: 1px solid #e2e7ee; border-radius: 8px; padding: .65rem .75rem; margin-top: .4rem; }
+.ai-suggestion p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
+.ai-suggestion .admin-btn { flex-shrink: 0; }
+@media (max-width: 640px) { .ai-suggestion { flex-direction: column; } }

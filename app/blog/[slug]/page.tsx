@@ -73,7 +73,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         <div className="container prose-rev">
           <p className="eyebrow">{STORE_NAME[post.store_id] ?? ''}・{jpDate(post.published_at)}</p>
           <h1>{post.title}</h1>
-          {post.body.split(/\n{2,}/).map((para, i) => (
+          {post.body.split(/(?:\r?\n){2,}/).map((para, i) => (
             <p key={i}>{para}</p>
           ))}
           <p className="mt-8"><Link className="footer-link" href="/blog">← ブログ一覧へ</Link></p>

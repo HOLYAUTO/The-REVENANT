@@ -7,6 +7,7 @@ export type Field = {
   type: FieldType;
   options?: { value: string; label: string }[];
   nullable?: boolean; // 空文字を null として保存する
+  omitEmpty?: boolean; // 空なら送らない（新規はDBの既定値、編集は元の値のまま）
   help?: string;
 };
 
@@ -40,7 +41,7 @@ export const TABLES = {
       { name: 'excerpt', label: '抜粋', type: 'textarea', nullable: true },
       { name: 'body', label: '本文', type: 'textarea' },
       { name: 'cover_image', label: 'カバー画像URL', type: 'text', nullable: true },
-      { name: 'published_at', label: '公開日時', type: 'text', help: '例: 2026-08-09T09:00:00Z' },
+      { name: 'published_at', label: '公開日時', type: 'text', omitEmpty: true, help: '空なら今の日時。例: 2026-08-09T09:00:00Z' },
       { name: 'published', label: '公開する', type: 'bool' },
     ],
   },

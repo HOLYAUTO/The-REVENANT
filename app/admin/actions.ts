@@ -98,6 +98,7 @@ function buildRow(table: TableKey, formData: FormData): Record<string, unknown> 
     } else {
       const v = formData.get(f.name);
       const s = v == null ? '' : String(v);
+      if (f.omitEmpty && s.trim() === '') continue;
       row[f.name] = f.nullable && s === '' ? null : s;
     }
   }
