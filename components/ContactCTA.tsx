@@ -31,6 +31,7 @@ function useCurrentStore(): Store | undefined {
 
 // 画面下に常に出す相談バー（スマホ）。PCではヘッダーの「LINEで相談」が同じ役割。
 // 店舗ページではその店舗へ直接電話、それ以外では日立店／鉾田店を選んで電話。
+// site.showPhone が false の間は電話ボタンを出さない。
 export function StickyCTA() {
   const pathname = usePathname() || '';
   const store = useCurrentStore();
@@ -43,7 +44,7 @@ export function StickyCTA() {
           <small>写真を送るだけ</small>LINEで相談
         </span>
       </a>
-      {store ? (
+      {!site.showPhone ? null : store ? (
         <a className="cta-bar-tel" href={telHref(store.phone)} aria-label={`${store.name}に電話する（${store.phone}）`}>
           <PhoneIcon />
           <span>電話</span>
@@ -72,12 +73,14 @@ export function StickyCTA() {
 // 相談の主ボタン群（LINE＝主、電話＝店舗別）
 export function ContactActions({ store, compact = false }: { store?: Store; compact?: boolean }) {
   const phoneStores = store ? [store] : stores;
+  const showPhone = site.showPhone;
   return (
     <div className={`contact-actions${compact ? ' is-compact' : ''}`}>
       <a className="btn btn-line" href={site.lineUrl} target="_blank" rel="noopener noreferrer">
         <LineIcon />
         LINEで写真を送って相談する
       </a>
+      {showPhone && (
       <div className="contact-actions-tel">
         {phoneStores.map((s) => (
           <a key={s.id} className="btn btn-sub" href={telHref(s.phone)}>
@@ -86,7 +89,8 @@ export function ContactActions({ store, compact = false }: { store?: Store; comp
           </a>
         ))}
       </div>
-      {!compact && (
+      )}
+      {showPhone && !compact && (
         <p className="contact-actions-note">
           電話受付 {phoneStores.map((s) => `${store ? '' : `${s.name} `}${s.hours}`).join('／')}（{phoneStores[0].closed}）
         </p>

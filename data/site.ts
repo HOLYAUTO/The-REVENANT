@@ -7,6 +7,8 @@ export const site = {
   ogImage: '/images/og.svg',
   gscVerification: process.env.NEXT_PUBLIC_GSC_VERIFICATION || '',
   gaId: process.env.NEXT_PUBLIC_GA_ID || '',
+  // 電話番号の表示（一時的に非表示）。true に戻すと全ページの電話ボタン・番号・構造化データが復活します。
+  showPhone: false,
 };
 // 会社概要（/company）。未確定の項目は空文字にしておくと、ページ側では
 // その行を出さないようにしています（創作せず、後から実データで埋める運用）。

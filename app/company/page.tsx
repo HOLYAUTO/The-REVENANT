@@ -31,7 +31,7 @@ export default function Page() {
     [
       'お問い合わせ',
       <Link key="contact" className="company-link" href="/contact">
-        LINE・電話でのご相談はこちら →
+        {site.showPhone ? 'LINE・電話でのご相談はこちら →' : 'LINEでのご相談はこちら →'}
       </Link>,
     ],
   ];
@@ -48,7 +48,7 @@ export default function Page() {
             '@type': 'AutoRepair',
             name: `${site.name} ${s.name}`,
             address: s.address,
-            telephone: s.phone,
+            ...(site.showPhone ? { telephone: s.phone } : {}),
           })),
         }}
       />
@@ -84,9 +84,11 @@ export default function Page() {
                     </th>
                     <td>
                       <p>{s.address}</p>
+                      {site.showPhone && (
                       <p>
                         TEL <a className="company-link" href={`tel:${s.phone.replace(/-/g, '')}`}>{s.phone}</a>
                       </p>
+                      )}
                       <p>営業時間 {s.hours}／定休日 {s.closed}</p>
                       <Link className="company-link" href={s.slug}>店舗ページへ →</Link>
                     </td>

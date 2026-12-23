@@ -1,11 +1,11 @@
 import { Breadcrumbs } from '@/components/ui';
-import { stores } from '@/data/site';
+import { site, stores } from '@/data/site';
 import { ContactActions, PhoneIcon } from '@/components/ContactCTA';
 import { telHref } from '@/lib/tel';
 
 export const metadata = {
   title: '写真相談・お問い合わせ',
-  description: '公式LINEで愛車の写真を送るだけで、THE REVENANT（日立店・鉾田店）へ相談できます。お電話でも受け付けています。',
+  description: '公式LINEで愛車の写真を送るだけで、THE REVENANT（日立店・鉾田店）へ相談できます。' + (site.showPhone ? 'お電話でも受け付けています。' : ''),
   alternates: { canonical: '/contact' },
 };
 
@@ -28,7 +28,7 @@ export default function Contact() {
           <div>
             <p className="eyebrow">Contact</p>
             <h1 className="mt-3 text-4xl font-black">写真相談・お問い合わせ</h1>
-            <p className="lead mt-5">公式LINEなら、気になる所の写真を送るだけで気軽にご相談いただけます。お急ぎの方はお電話でもどうぞ。</p>
+            <p className="lead mt-5">公式LINEなら、気になる所の写真を送るだけで気軽にご相談いただけます。{site.showPhone && 'お急ぎの方はお電話でもどうぞ。'}</p>
             <div className="mt-6"><ContactActions compact /></div>
             <div className="card mt-8 p-6">
               <h2 className="text-xl font-black">LINEで送っていただきたい内容</h2>
@@ -47,7 +47,9 @@ export default function Contact() {
                   <dt>営業時間</dt><dd>{s.hours}</dd>
                   <dt>定休日</dt><dd>{s.closed}</dd>
                 </dl>
-                <a className="btn btn-sub mt-5" href={telHref(s.phone)}><PhoneIcon />{s.phone}</a>
+                {site.showPhone && (
+                  <a className="btn btn-sub mt-5" href={telHref(s.phone)}><PhoneIcon />{s.phone}</a>
+                )}
               </div>
             ))}
           </div>
