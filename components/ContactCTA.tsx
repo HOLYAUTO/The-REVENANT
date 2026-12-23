@@ -2,10 +2,10 @@
 
 import { usePathname } from 'next/navigation';
 import { site, stores } from '@/data/site';
+import { telHref } from '@/lib/tel';
 
 type Store = (typeof stores)[number];
 
-export const telHref = (phone: string) => `tel:${phone.replace(/[^0-9+]/g, '')}`;
 
 export function LineIcon({ className = 'cta-ico' }: { className?: string }) {
   return (
@@ -69,7 +69,7 @@ export function StickyCTA() {
   );
 }
 
-// 相談の主ボタン群（LINE＝主、電話＝店舗別、フォーム＝補助）
+// 相談の主ボタン群（LINE＝主、電話＝店舗別）
 export function ContactActions({ store, compact = false }: { store?: Store; compact?: boolean }) {
   const phoneStores = store ? [store] : stores;
   return (

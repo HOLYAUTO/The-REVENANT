@@ -925,3 +925,14 @@ body:has(.home-main) { display: flex; flex-direction: column; min-height: 100svh
   .cta-bar-tel-list span { font-weight: 900; justify-self: end; }
   .cta-bar-tel-list small { grid-column: 1 / -1; font-size: .72rem; font-weight: 800; opacity: .75; }
 }
+
+/* お問い合わせページ：LINEで送る内容・店舗の連絡先 */
+.contact-checklist { display: grid; gap: .5rem; list-style: none; padding: 0; }
+.contact-checklist li { position: relative; padding-left: 1.7rem; font-weight: 800; line-height: 1.6; }
+.contact-checklist li::before {
+  content: '✓'; position: absolute; left: 0; top: .1rem; display: grid; place-items: center;
+  width: 1.2rem; height: 1.2rem; border-radius: 999px; background: var(--line-green); color: var(--rev-white);
+  font-size: .75rem; font-weight: 1000;
+}
+.contact-store { display: grid; grid-template-columns: auto 1fr; gap: .4rem 1rem; font-weight: 700; }
+.contact-store dt { font-weight: 1000; }
