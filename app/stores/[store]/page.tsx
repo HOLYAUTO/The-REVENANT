@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { Breadcrumbs, CTA, JsonLd } from '@/components/ui';
+import { ReviewList } from '@/components/ReviewList';
 import { menus, site, storeSeo, stores } from '@/data/site';
 import { getCasesForStore, getPosts, getReviews, type Review } from '@/data/content';
 
@@ -257,18 +258,11 @@ export default async function StorePage({ params }: { params: Promise<{ store: s
           <section className="mt-12" aria-labelledby="store-reviews-title">
             <h2 id="store-reviews-title" className="text-2xl font-bold">{store.name}の口コミ</h2>
             {reviews.length ? (
-              <div className="mt-6 grid gap-5">
-                {reviews.map((r, i) => (
-                  <blockquote className="card p-6" key={i}>
-                    <p className="font-bold" aria-label={`評価 ${r.rating} / 5`}>{'★'.repeat(r.rating)}{'☆'.repeat(5 - r.rating)}</p>
-                    <p className="lead mt-2">{r.text}</p>
-                    <footer className="mt-3 text-sm text-ivory/70">{r.author}{r.source === 'google' ? '（Googleの口コミ）' : ''}・{r.date}</footer>
-                  </blockquote>
-                ))}
-              </div>
+              <ReviewList reviews={reviews.slice(0, 3)} />
             ) : (
               <p className="lead mt-3">確認できた口コミのみを掲載する方針です。掲載準備を進めています。</p>
             )}
+            <div className="mt-5"><Link className="footer-link" href={`${store.slug}/reviews`}>{store.name}の口コミをすべて見る{reviews.length ? `（${reviews.length}件）` : ''} →</Link></div>
             {seo.googleReviewUrl && (
               <div className="mt-5"><a className="footer-link" href={seo.googleReviewUrl} target="_blank" rel="noopener noreferrer">Googleの口コミを見る →</a></div>
             )}

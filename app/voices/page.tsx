@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { Breadcrumbs } from '@/components/ui';
+import { ReviewList } from '@/components/ReviewList';
 import { storeSeo, stores } from '@/data/site';
 import { getReviews, type Review } from '@/data/content';
 
@@ -29,21 +31,14 @@ export default async function Page() {
               <section className="mt-10" key={store.id} aria-labelledby={`voices-${store.id}`}>
                 <h2 id={`voices-${store.id}`} className="text-2xl font-bold">{store.name}</h2>
                 {reviews.length ? (
-                  <div className="mt-5 grid gap-5 md:grid-cols-2">
-                    {reviews.map((r, i) => (
-                      <blockquote className="card p-6" key={i}>
-                        <p className="font-bold" aria-label={`評価 ${r.rating} / 5`}>{'★'.repeat(r.rating)}{'☆'.repeat(5 - r.rating)}</p>
-                        <p className="lead mt-2">{r.text}</p>
-                        <footer className="mt-3 text-sm text-ivory/70">{r.author}{r.source === 'google' ? '（Googleの口コミ）' : ''}・{r.date}</footer>
-                      </blockquote>
-                    ))}
-                  </div>
+                  <ReviewList reviews={reviews} columns={2} />
                 ) : (
                   <p className="lead mt-3">{store.name}の口コミは掲載準備中です。</p>
                 )}
-                {seo.googleReviewUrl && (
-                  <div className="mt-4"><a className="footer-link" href={seo.googleReviewUrl} target="_blank" rel="noopener noreferrer">{store.name}のGoogle口コミを見る →</a></div>
-                )}
+                <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
+                  <Link className="footer-link" href={`${store.slug}/reviews`}>{store.name}の口コミページへ →</Link>
+                  {seo.googleReviewUrl && <a className="footer-link" href={seo.googleReviewUrl} target="_blank" rel="noopener noreferrer">{store.name}のGoogle口コミを見る →</a>}
+                </div>
               </section>
             );
           })}
