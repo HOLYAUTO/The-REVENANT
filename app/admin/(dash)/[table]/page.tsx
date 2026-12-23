@@ -2,9 +2,11 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { TABLES, isTableKey, type Field, type TableKey } from '@/data/admin-schema';
+import { BlogAssist } from '@/components/BlogAssist';
 import { saveRow, deleteRow } from '../../actions';
 
 export const dynamic = 'force-dynamic';
+export const maxDuration = 60; // ブログのAI文章サポートの待ち時間
 
 type Row = Record<string, unknown>;
 
@@ -71,6 +73,7 @@ function RowForm({ table, row }: { table: TableKey; row: Row | null }) {
               <FieldControl key={f.name} field={f} value={row?.[f.name]} isNew={isNew} />
             ))}
         </div>
+        {table === 'posts' && <BlogAssist initialStore={String(row?.store_id ?? '')} isNew={isNew} />}
         {fields
           .filter((f) => f.type === 'textarea')
           .map((f) => (
