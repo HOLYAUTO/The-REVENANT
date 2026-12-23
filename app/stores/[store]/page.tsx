@@ -1,3 +1,4 @@
+import { ContactActions } from '@/components/ContactCTA';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -150,6 +151,7 @@ export default async function StorePage({ params }: { params: Promise<{ store: s
           <p className="eyebrow">{store.area} car coating</p>
           <h1 className="mt-3 text-4xl font-black">{store.title}</h1>
           <p className="lead mt-5 max-w-3xl">{store.description}</p>
+          <div className="mt-6 max-w-3xl"><ContactActions store={store} compact /></div>
 
           {storeGalleries[store.id] && (
             <section className="mt-10" aria-labelledby="store-gallery-title">
@@ -275,7 +277,7 @@ export default async function StorePage({ params }: { params: Promise<{ store: s
           </div>
         </div>
       </section>
-      <CTA title={`${store.name}へ写真で相談する`} />
+      <CTA title={`${store.name}へ写真で相談する`} store={store} />
     </main>
   );
 }
