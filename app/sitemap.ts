@@ -27,6 +27,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.9,
   }));
 
+  const storeReviewEntries: MetadataRoute.Sitemap = stores.map((s) => ({
+    url: `${site.baseUrl}${s.slug}/reviews`,
+    changeFrequency: 'weekly',
+    priority: 0.7,
+  }));
+
   const menuEntries: MetadataRoute.Sitemap = menus.map((m) => ({
     url: site.baseUrl + m.slug,
     changeFrequency: 'monthly',
@@ -46,5 +52,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
-  return [...staticEntries, ...storeEntries, ...menuEntries, ...caseEntries, ...postEntries];
+  return [...staticEntries, ...storeEntries, ...storeReviewEntries, ...menuEntries, ...caseEntries, ...postEntries];
 }
