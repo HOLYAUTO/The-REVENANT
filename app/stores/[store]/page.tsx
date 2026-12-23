@@ -74,7 +74,7 @@ function localBusinessLd(store: (typeof stores)[number], reviews: Review[]) {
     description: store.description,
     slogan: site.concept,
     url: site.baseUrl + store.slug,
-    telephone: store.phone,
+    ...(site.showPhone ? { telephone: store.phone } : {}),
     priceRange: seo.priceRange,
     currenciesAccepted: 'JPY',
     knowsLanguage: 'ja',
@@ -182,10 +182,12 @@ export default async function StorePage({ params }: { params: Promise<{ store: s
             <h2 className="text-2xl font-bold">店舗情報</h2>
             <dl className="mt-4 grid gap-3">
               <div><dt>住所</dt><dd className="text-ivory/70">{store.address}</dd></div>
-              <div>
-                <dt>電話</dt>
-                <dd className="text-ivory/70"><a className="footer-link" href={`tel:${store.phone.replace(/[^0-9+]/g, '')}`}>{store.phone}</a></dd>
-              </div>
+              {site.showPhone && (
+                <div>
+                  <dt>電話</dt>
+                  <dd className="text-ivory/70"><a className="footer-link" href={`tel:${store.phone.replace(/[^0-9+]/g, '')}`}>{store.phone}</a></dd>
+                </div>
+              )}
               <div>
                 <dt>営業時間</dt>
                 <dd className="text-ivory/70">{store.hours}</dd>
