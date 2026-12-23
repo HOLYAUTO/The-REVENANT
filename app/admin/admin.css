@@ -92,7 +92,12 @@ body:has(.admin-shell) { background: #eef1f5; }
 
 /* ブログ：本文は書きやすい広さに。AI文章サポートは閉じた状態が既定。 */
 .admin-field textarea[name="body"] { min-height: 280px; }
-.ai-assist { margin-top: .9rem; border: 1px solid #cfe0f7; background: #f5f9ff; border-radius: 10px; padding: .75rem .9rem; }
+/* 公開サイトの details 装飾(!important)を打ち消す。 */
+.admin-shell .ai-assist {
+  margin-top: .9rem; padding: .75rem .9rem !important;
+  border: 1px solid #cfe0f7 !important; border-radius: 10px !important;
+  background: #f5f9ff !important; box-shadow: none !important; color: #14181f !important;
+}
 .ai-assist summary { cursor: pointer; font-weight: 700; color: #0b63d6; }
 .ai-assist > p { margin: .6rem 0 0; font-size: 13px; }
 .ai-assist textarea.ai-memo { min-height: 58px; }
