@@ -3,8 +3,8 @@
 設定が終わるまで、ショップはお客様に表示されません（`/shop` は404、メニューにも出ません）。
 
 ## 1. データベース
-`supabase/migrations/20261231120000_add_shop.sql` を Supabase（the-revenant）に適用します。
-商品・設定・注文のテーブルと、写真の保存先 `product-images` が作られます。
+適用済みです（2026-12-31、Supabase の the-revenant）。作業は不要です。
+内容は `supabase/migrations/20261231115353_add_shop.sql`（商品・設定・注文のテーブルと、写真の保存先 `product-images`）。
 
 ## 2. Stripe
 1. アカウントを作り、事業者情報を登録します。
