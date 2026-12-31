@@ -1,5 +1,7 @@
 // 管理画面（CMS）の各テーブル定義。フォーム・一覧・保存処理はこの設定から生成する。
-export type FieldType = 'text' | 'textarea' | 'number' | 'bool' | 'select';
+import { CATEGORIES } from './shop';
+
+export type FieldType = 'text' | 'textarea' | 'number' | 'bool' | 'select' | 'image';
 
 export type Field = {
   name: string;
@@ -9,6 +11,9 @@ export type Field = {
   nullable?: boolean; // 空文字を null として保存する
   omitEmpty?: boolean; // 空なら送らない（新規はDBの既定値、編集は元の値のまま）
   help?: string;
+  // 画面を開いたときの値から変えていなければ送らない（在庫など、編集中に注文で動く値を上書きしない）。
+  onlyIfChanged?: boolean;
+  defaultOff?: boolean; // bool: 新規追加時の初期値をオフにする
 };
 
 export type TableCfg = {
@@ -160,6 +165,26 @@ export const TABLES = {
       },
       { name: 'sort', label: '並び順', type: 'number' },
       { name: 'published', label: '公開する', type: 'bool' },
+    ],
+  },
+  products: {
+    label: '商品（オンラインショップ）',
+    description: 'カー用品の商品情報・価格・在庫。',
+    select: 'id,slug,name,category,summary,description,price,stock,image_url,sort,published',
+    order: { column: 'sort', ascending: true },
+    listCols: ['name', 'price', 'stock', 'published'],
+    revalidate: ['/shop', '/shop/[slug]', '/shop/cart'],
+    fields: [
+      { name: 'name', label: '商品名', type: 'text' },
+      { name: 'slug', label: 'スラッグ（URL）', type: 'text', help: '半角英小文字・数字・ハイフン。例: neutral-shampoo' },
+      { name: 'category', label: 'カテゴリ', type: 'select', options: CATEGORIES },
+      { name: 'price', label: '価格（税込・円）', type: 'number', help: '50円以上' },
+      { name: 'stock', label: '在庫数', type: 'number', onlyIfChanged: true, help: '注文が入ると自動で減ります' },
+      { name: 'sort', label: '並び順', type: 'number', help: '小さい順。迷ったら0' },
+      { name: 'image_url', label: '商品写真', type: 'image', nullable: true, help: 'JPEG・PNG・WebP、5MBまで' },
+      { name: 'summary', label: '一覧に出す短い説明', type: 'textarea', nullable: true },
+      { name: 'description', label: '商品説明', type: 'textarea', help: '内容量・使い方・注意事項など' },
+      { name: 'published', label: '公開する', type: 'bool', defaultOff: true },
     ],
   },
 } satisfies Record<string, TableCfg>;

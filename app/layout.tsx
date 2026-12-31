@@ -4,6 +4,7 @@ import './globals.css';
 import './station.css';
 import { FixedCTA, Footer, Header, JsonLd } from '@/components/ui';
 import { menus, site, stores } from '@/data/site';
+import { getOpenShop } from '@/lib/shop/server';
 import { Analytics } from '@vercel/analytics/next';
 
 // トップビュー以降の本文・見出し＝すっきりモダンな角ゴシック。
@@ -112,15 +113,16 @@ const siteLd = {
   publisher: { '@id': `${site.baseUrl}/#organization` },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const shopOpen = (await getOpenShop()) !== null;
   return (
     <html lang="ja" className={`${kaku.variable} ${zen.variable}`}>
       <body>
         <JsonLd data={orgLd} />
         <JsonLd data={siteLd} />
-        <Header />
+        <Header shopOpen={shopOpen} />
         {children}
-        <Footer />
+        <Footer shopOpen={shopOpen} />
         <FixedCTA />
         <Analytics />
       </body>

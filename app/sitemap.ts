@@ -1,11 +1,24 @@
 import type { MetadataRoute } from 'next';
 import { menus, site, stores } from '@/data/site';
+import { getOpenShop, getProducts } from '@/lib/shop/server';
 import { getCases, getPosts } from '@/data/content';
 
 export const revalidate = 60;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [cases, posts] = await Promise.all([getCases(), getPosts()]);
+
+  const shopEntries: MetadataRoute.Sitemap = (await getOpenShop())
+    ? [
+        { url: site.baseUrl + '/shop', changeFrequency: 'weekly', priority: 0.8 },
+        { url: site.baseUrl + '/tokushoho', changeFrequency: 'yearly', priority: 0.3 },
+        ...(await getProducts()).map((p) => ({
+          url: `${site.baseUrl}/shop/${p.slug}`,
+          changeFrequency: 'weekly' as const,
+          priority: 0.7,
+        })),
+      ]
+    : [];
 
   const staticEntries: MetadataRoute.Sitemap = [
     { url: site.baseUrl + '/', changeFrequency: 'weekly', priority: 1 },
@@ -52,5 +65,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
-  return [...staticEntries, ...storeEntries, ...storeReviewEntries, ...menuEntries, ...caseEntries, ...postEntries];
+  return [...staticEntries, ...storeEntries, ...storeReviewEntries, ...menuEntries, ...caseEntries, ...postEntries, ...shopEntries];
 }

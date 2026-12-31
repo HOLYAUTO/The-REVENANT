@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { TABLES, isTableKey, type Field, type TableKey } from '@/data/admin-schema';
 import { BlogAssist } from '@/components/BlogAssist';
+import { ImageField } from '@/components/shop/ImageField';
 import { saveRow, deleteRow } from '../../actions';
 
 export const dynamic = 'force-dynamic';
@@ -15,7 +16,7 @@ function FieldControl({ field, value, isNew }: { field: Field; value: unknown; i
   const help = field.help ? <span className="help">{field.help}</span> : null;
 
   if (field.type === 'bool') {
-    const checked = isNew ? true : value === true;
+    const checked = isNew ? !field.defaultOff : value === true;
     return (
       <div className="admin-field">
         <label className="admin-check">
@@ -32,7 +33,10 @@ function FieldControl({ field, value, isNew }: { field: Field; value: unknown; i
         {field.label}
         {help}
       </label>
-      {field.type === 'textarea' ? (
+      {field.onlyIfChanged && !isNew && <input type="hidden" name={`${field.name}__initial`} value={v} />}
+      {field.type === 'image' ? (
+        <ImageField name={field.name} initial={v} />
+      ) : field.type === 'textarea' ? (
         <textarea name={field.name} defaultValue={v} />
       ) : field.type === 'select' ? (
         <select name={field.name} defaultValue={v}>

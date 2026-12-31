@@ -94,6 +94,7 @@ function buildRow(table: TableKey, formData: FormData): Record<string, unknown> 
       row[f.name] = formData.get(f.name) === 'on';
     } else if (f.type === 'number') {
       const raw = formData.get(f.name);
+      if (f.onlyIfChanged && raw === formData.get(`${f.name}__initial`)) continue;
       row[f.name] = raw == null || raw === '' ? null : Number(raw);
     } else {
       const v = formData.get(f.name);
@@ -120,7 +121,7 @@ export async function saveRow(table: TableKey, formData: FormData) {
     redirect(`/admin/${table}?error=` + encodeURIComponent(error.message));
   }
   revalidatePath(`/admin/${table}`);
-  cfg.revalidate?.forEach((p) => revalidatePath(p));
+  cfg.revalidate?.forEach((p) => (p.includes('[') ? revalidatePath(p, 'page') : revalidatePath(p)));
   redirect(`/admin/${table}?ok=1`);
 }
 
@@ -136,6 +137,6 @@ export async function deleteRow(table: TableKey, formData: FormData) {
     }
   }
   revalidatePath(`/admin/${table}`);
-  cfg.revalidate?.forEach((p) => revalidatePath(p));
+  cfg.revalidate?.forEach((p) => (p.includes('[') ? revalidatePath(p, 'page') : revalidatePath(p)));
   redirect(`/admin/${table}?ok=1`);
 }
