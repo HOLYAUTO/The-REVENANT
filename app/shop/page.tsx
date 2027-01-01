@@ -19,7 +19,7 @@ export default async function ShopIndex() {
   const shop = await getOpenShop();
   if (!shop) notFound();
   const products = await getProducts();
-  const groups = CATEGORIES.map((c) => ({ ...c, items: products.filter((p) => p.category === c.value) })).filter((g) => g.items.length);
+  const categoryLabel = new Map(CATEGORIES.map((c) => [c.value, c.label]));
   return (
     <main>
       <Breadcrumbs items={[{ name: 'オンラインショップ', path: '/shop' }]} />
@@ -33,25 +33,21 @@ export default async function ShopIndex() {
             送料は全国一律{yen(shop.shipping_fee)}
             {shop.free_shipping_over != null && `、${yen(shop.free_shipping_over)}以上のお買い上げで送料無料`}です。
           </p>
-          {groups.map((g) => (
-            <div key={g.value} className="mt-10">
-              <h2 className="text-2xl font-black">{g.label}</h2>
-              <ul className="shop-grid">
-                {g.items.map((p) => (
-                  <li key={p.id}>
-                    <Link href={`/shop/${p.slug}`} className="shop-item">
-                      <ProductPhoto src={p.image_url} alt="" />
-                      <h3>{p.name}</h3>
-                      {p.summary && <p>{p.summary}</p>}
-                      <b>{yen(p.price)}<small>（税込）</small></b>
-                      {p.stock < 1 && <span className="shop-soldout">売り切れ</span>}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-          {!groups.length && <p className="lead mt-6">商品は準備中です。</p>}
+          <ul className="shop-grid">
+            {products.map((p) => (
+              <li key={p.id}>
+                <Link href={`/shop/${p.slug}`} className="shop-item">
+                  <ProductPhoto src={p.image_url} alt="" />
+                  <small className="shop-category">{categoryLabel.get(p.category)}</small>
+                  <h2>{p.name}</h2>
+                  {p.summary && <p>{p.summary}</p>}
+                  <b>{yen(p.price)}<small>（税込）</small></b>
+                  {p.stock < 1 && <span className="shop-soldout">売り切れ</span>}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          {!products.length && <p className="lead mt-6">商品は準備中です。</p>}
         </div>
       </section>
     </main>
